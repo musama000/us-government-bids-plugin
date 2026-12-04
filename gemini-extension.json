@@ -10,10 +10,7 @@
     },
     "gov-bids-apify": {
       "type": "http",
-      "url": "https://mcp.apify.com/?tools=talcoe/us-government-bids-rfps,talcoe/government-bids-search-api",
-      "oauth": {
-        "enabled": true
-      }
+      "url": "https://mcp.apify.com/?tools=talcoe/us-government-bids-rfps,talcoe/government-bids-search-api"
     }
   }
 }
