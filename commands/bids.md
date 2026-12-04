@@ -1,6 +1,6 @@
 ---
 description: Find open government bids and RFPs for a kind of work and a place (SAM.gov, state, county and city portals)
-argument-hint: <work> in <state or "federal"> [count] [due before date]
+argument-hint: "<work> in <state or federal> [count] [due before date]"
 ---
 
 Find open government bids with the `find-government-bids` skill from this plugin for: $ARGUMENTS

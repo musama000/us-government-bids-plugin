@@ -1,6 +1,6 @@
 ---
 description: Check government bids against your company and sort them into Bid, Maybe or Skip with reasons
-argument-hint: [bid links or ids] [company profile]
+argument-hint: "[bid links or ids] [company profile]"
 ---
 
 Use the `qualify-bids` skill from this plugin for: $ARGUMENTS

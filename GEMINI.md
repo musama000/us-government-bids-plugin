@@ -14,5 +14,3 @@ The full instructions live in the extension's skills. Activate the matching skil
 Before any paid call, follow the skill's cost rules: say why the free search is not enough, estimate the cost from the price table, and ask before anything over USD 1.00. Report only bids a tool returned, each with its official link, and never invent a bid, date or requirement.
 
 If the `gov-bids-apify` tools are missing or return an authorization error, ask the user to run `/mcp auth gov-bids-apify` and approve Apify's sign-in page.
-
-The extension adds the `/bids`, `/bid-watch` and `/bid-check` commands.

@@ -72,7 +72,7 @@ The last command signs you in to Apify for the paid tools. Codex loads the skill
 gemini extensions install https://github.com/musama000/us-government-bids-plugin
 ```
 
-For the paid tools, run `/mcp auth gov-bids-apify` inside Gemini CLI. The extension adds the skills, both servers and the `/bids`, `/bid-watch` and `/bid-check` commands.
+For the paid tools, run `/mcp auth gov-bids-apify` inside Gemini CLI. The extension adds the three skills and both servers, and Gemini CLI starts the right skill from your question.
 
 ### Other apps
 
@@ -86,7 +86,7 @@ The root `plugin.json`, `mcp.json` and `skills/` follow the open Agent Plugins f
 - **find-government-bids** searches by work type, place and dates, free first, and answers with one table.
 - **watch-new-bids** runs a saved search that returns only bids it has not returned before, and explains how to schedule it in Apify or in the agent.
 - **qualify-bids** sorts bids into Bid, Maybe and Skip for your company, using the bid text and document facts, and lists what to confirm in the solicitation.
-- Commands `bids`, `bid-watch` and `bid-check` start each skill (Claude Code and Gemini CLI).
+- In Claude Code, the commands `bids`, `bid-watch` and `bid-check` start each skill.
 
 ## Pricing
 

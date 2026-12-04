@@ -1,6 +1,6 @@
 ---
 description: Set up or run a saved government bid search that returns only bids it has not shown before
-argument-hint: <saved search name> | <work> in <place>
+argument-hint: "<saved search name> | <work> in <place>"
 ---
 
 Use the `watch-new-bids` skill from this plugin for: $ARGUMENTS
