@@ -40,6 +40,7 @@
         ],
         "websiteURL": "https://talcoe.com/apps/agents",
         "privacyPolicyURL": "https://talcoe.com/apps/agents/privacy",
+        "termsOfServiceURL": "https://talcoe.com/apps/agents/terms",
         "defaultPrompt": [
           "Find open roofing bids in Texas due this month.",
           "Show SAM.gov janitorial notices with a small business set-aside.",

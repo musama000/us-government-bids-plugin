@@ -1,5 +1,6 @@
 {
   "name": "us-government-bids",
+  "displayName": "US Government Bids",
   "version": "1.0.2",
   "description": "Find open US government bids and RFPs in Claude. Search SAM.gov notices and state, county and city bids for free with no account. Connect Talcoe's Apify Actors for more results, full bid records, live portal reads and saved searches that return only new bids, paid per bid on your own Apify account.",
   "author": {
@@ -12,6 +13,9 @@
   "license": "MIT",
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://talcoe.com/apps/agents/privacy",
+  "termsOfServiceUrl": "https://talcoe.com/apps/agents/terms",
+  "supportUrl": "https://talcoe.com/apps/agents#support",
+  "documentationUrl": "https://talcoe.com/apps/agents",
   "keywords": [
     "government bids",
     "rfp",

@@ -111,7 +111,7 @@ A run capped at 100 bids costs at most USD 0.605. The skills tell the agent to s
 - **Paid server.** Each call goes to Apify's hosted MCP server at mcp.apify.com and is billed to your Apify account. Scraper runs happen in your account: their input and results stay in your Apify storage for your plan's retention period, and Talcoe does not see them. A saved search keeps the ids of bids it returned in a key-value store in your account for 180 days. The Search API runs on Talcoe's Apify account; its log keeps the endpoint path (which names the bid for a single bid lookup), the result count and the time of each request, but not your search words. Talcoe also sees usage counts and charges for its Actors.
 - **Sign in.** Apify sign in happens in your agent app through OAuth. The app stores the token; the plugin never holds it.
 
-The full policy is at [talcoe.com/apps/agents/privacy](https://talcoe.com/apps/agents/privacy), and Apify's own [privacy policy](https://apify.com/privacy-policy) covers the paid runs.
+The full policy is at [talcoe.com/apps/agents/privacy](https://talcoe.com/apps/agents/privacy), and Apify's own [privacy policy](https://apify.com/privacy-policy) covers the paid runs. The terms of use are at [talcoe.com/apps/agents/terms](https://talcoe.com/apps/agents/terms).
 
 ## Good to know
 

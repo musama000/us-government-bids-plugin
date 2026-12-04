@@ -40,6 +40,7 @@
     ],
     "websiteURL": "https://talcoe.com/apps/agents",
     "privacyPolicyURL": "https://talcoe.com/apps/agents/privacy",
+    "termsOfServiceURL": "https://talcoe.com/apps/agents/terms",
     "brandColor": "#0B1B3F",
     "logo": "./assets/icon.png",
     "composerIcon": "./assets/icon.png"
