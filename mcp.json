@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "gov-bids": {
+      "type": "streamable-http",
+      "url": "https://talcoe.com/api/mcp"
+    },
+    "gov-bids-apify": {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com/?tools=talcoe/us-government-bids-rfps,talcoe/government-bids-search-api"
+    }
+  }
+}

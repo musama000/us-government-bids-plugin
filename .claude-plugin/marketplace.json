@@ -1,0 +1,26 @@
+{
+  "name": "talcoe",
+  "owner": {
+    "name": "Talcoe LLC",
+    "email": "hello@talcoe.com"
+  },
+  "metadata": {
+    "description": "Talcoe plugins for AI agents: open US government bids and RFPs."
+  },
+  "plugins": [
+    {
+      "name": "us-government-bids",
+      "source": "./",
+      "description": "Open US government bids and RFPs from SAM.gov and state, county and city portals. Free search with no account; paid deeper search and live portal reads on your own Apify account.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "tags": [
+        "government bids",
+        "rfp",
+        "sam.gov",
+        "procurement",
+        "government contracts"
+      ]
+    }
+  ]
+}
