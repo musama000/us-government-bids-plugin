@@ -37,13 +37,13 @@ hermes plugins install musama000/us-government-bids-plugin --no-enable
 hermes plugins enable us-government-bids
 ```
 
-The free `gov-bids` server works right away. To use the paid tools, sign in to Apify once. Run this in a terminal, because Hermes opens Apify's sign in page in your browser:
+The free `gov-bids` server works right away with no sign in. To use the paid tools, sign in to Apify once. Run this in a terminal, because Hermes opens Apify's sign in page in your browser:
 
 ```bash
 hermes mcp add gov-bids-apify --auth oauth --url "https://mcp.apify.com/?tools=talcoe/us-government-bids-rfps,talcoe/government-bids-search-api"
 ```
 
-The plugin marks `gov-bids-apify` as untrusted, so Hermes asks before every call to it and shows what the call costs. It also sets a budget of USD 5 per chat; a paid call that would pass it asks again. Your own `gov-bids-apify` entry keeps both settings unless you change them. Scheduled jobs cannot answer these prompts, so a cron job's paid calls are refused until you set `trust: full` for that server yourself.
+The plugin marks both servers as untrusted, so Hermes asks before each tool call. Answer Always on the free search tools once if you do not want to be asked again; each paid call still asks and shows what it costs. The paid server also has a budget of USD 5 per chat, and a paid call that would pass it asks again. Your own `gov-bids-apify` entry keeps these settings unless you change them. Scheduled jobs cannot answer these prompts, so a cron job's calls are refused until you set `trust: full` for that server yourself.
 
 ### Claude Code
 
