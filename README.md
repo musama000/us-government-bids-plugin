@@ -17,7 +17,7 @@ The same repository installs in Hermes Agent, Claude Code, OpenAI Codex and Gemi
 
 ## How it works
 
-The plugin adds two MCP servers and three skills. The skills tell the agent to search free first and to say why before it uses a paid tool.
+The plugin adds two MCP servers and three skills. Talcoe LLC, the author of this plugin, runs the `gov-bids` server and publishes both Apify Actors, and Talcoe is paid for each Scraper run and each bid the paid tools return. The skills tell the agent to search free first and to say why before it uses a paid tool.
 
 | Server | What it searches | Account | Cost |
 |---|---|---|---|

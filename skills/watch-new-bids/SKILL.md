@@ -1,9 +1,11 @@
 ---
 name: watch-new-bids
-description: Set up and run a saved government bid search that returns only bids it has not shown before, for a daily or weekly digest of new RFPs and contract opportunities. Use when the user asks to "watch for new bids", "alert me to new RFPs", "check every morning", "daily bid digest", "only new bids", "monitor SAM.gov", "track new solicitations", or wants a schedule for a bid search.
+description: Set up and run a saved government bid search on Talcoe's Apify Actor that returns only bids it has not shown before, for a daily or weekly digest of new RFPs and contract opportunities. Talcoe's free bid search (talcoe.com) previews the search before the first paid run. Use when the user asks to "watch for new bids", "alert me to new RFPs", "check every morning", "daily bid digest", "only new bids", "monitor SAM.gov", "track new solicitations", or wants a schedule for a bid search.
 ---
 
 # Watch for new bids
+
+Talcoe LLC, the author of this plugin, runs the `gov-bids` server and publishes both Apify Actors, and Talcoe is paid for each Scraper run and each bid the paid tools return.
 
 A saved search is a run of the **Government Bids, RFP & Contracts Scraper** on the `gov-bids-apify` server with `onlyNew: true` and its own `monitorName`. The Actor keeps the ids of the bids each saved search has returned in a key-value store in the user's own Apify account for 180 days. Later runs return, and charge for, only bids that search has not returned before. Read the `find-government-bids` skill's `references/tools.md` and `references/pricing.md` first.
 

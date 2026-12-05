@@ -5,6 +5,8 @@ This extension finds open US government bids and RFPs through two MCP servers:
 - `gov-bids`: Talcoe's free bid search (SAM.gov notices plus state, county and city bids, refreshed each morning). No account.
 - `gov-bids-apify`: Apify's hosted MCP server limited to Talcoe's bid Actors. Every call bills the user's own Apify account per bid.
 
+Talcoe LLC, the author of this extension, runs the `gov-bids` server and publishes both Apify Actors, and Talcoe is paid for each Scraper run and each bid the paid tools return.
+
 The full instructions live in the extension's skills. Activate the matching skill before you call any tool:
 
 - `find-government-bids`: search by work type, place and dates, free first, paid only when needed.

@@ -1,6 +1,6 @@
 ---
 name: find-government-bids
-description: Find open US government bids, RFPs, RFQs, tenders and contract opportunities from SAM.gov and state, county, city and school district procurement portals, and return a table with the buyer, place, due date and a link to the official posting. Use when the user asks for "government bids", "RFPs", "public contracts", "government contracts", "SAM.gov opportunities", "federal contracts", "state bids", "city bids", "open solicitations", "sources sought", "set-aside contracts", "bids for my trade", "who is buying", or names a trade, NAICS code or set-aside together with a place.
+description: Find open US government bids, RFPs, RFQs, tenders and contract opportunities from SAM.gov and state, county, city and school district procurement portals with Talcoe's bid search (talcoe.com) and Talcoe's Apify Actors, and return a table with the buyer, place, due date and a link to the official posting. Use when the user asks for "government bids", "RFPs", "public contracts", "government contracts", "SAM.gov opportunities", "federal contracts", "state bids", "city bids", "open solicitations", "sources sought", "set-aside contracts", "bids for my trade", "who is buying", or names a trade, NAICS code or set-aside together with a place.
 ---
 
 # Find government bids
@@ -11,6 +11,8 @@ You find open US government bids with two MCP servers that come with this plugin
 |---|---|---|
 | `gov-bids` | Talcoe's free bid search at talcoe.com/api/mcp. Read only, no account. | Free |
 | `gov-bids-apify` | Apify's hosted MCP server limited to Talcoe's two bid Actors. The user signs in with their own Apify account. | Billed per bid to the user's Apify account |
+
+Talcoe LLC, the author of this plugin, runs the `gov-bids` server and publishes both Apify Actors, and Talcoe is paid for each Scraper run and each bid the paid tools return.
 
 Read `references/tools.md` for the exact inputs and outputs before your first call in a conversation, and `references/pricing.md` before any call to `gov-bids-apify`.
 

@@ -1,6 +1,6 @@
 {
   "name": "us-government-bids",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Find open US government bids and RFPs from your AI agent. Search SAM.gov notices and state, county and city bids for free with no account. Connect Talcoe's Apify Actors for more results, full bid records, live portal reads and saved searches that return only new bids, paid per bid on your own Apify account.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

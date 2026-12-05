@@ -1,5 +1,5 @@
 ---
-description: Find open government bids and RFPs for a kind of work and a place (SAM.gov, state, county and city portals)
+description: Find open government bids and RFPs for a kind of work and a place with Talcoe's bid search (talcoe.com) and Talcoe's Apify Actors
 argument-hint: "<work> in <state or federal> [count] [due before date]"
 ---
 

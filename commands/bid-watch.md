@@ -1,5 +1,5 @@
 ---
-description: Set up or run a saved government bid search that returns only bids it has not shown before
+description: Set up or run a saved government bid search on Talcoe's Apify Actor that returns only bids it has not shown before
 argument-hint: "<saved search name> | <work> in <place>"
 ---
 
