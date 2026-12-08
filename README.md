@@ -37,13 +37,25 @@ hermes plugins install musama000/us-government-bids-plugin --no-enable
 hermes plugins enable us-government-bids
 ```
 
-The free `gov-bids` server works right away with no sign in. To use the paid tools, sign in to Apify once. Run this in a terminal, because Hermes opens Apify's sign in page in your browser:
+The free `gov-bids` server works right away with no sign in. To use the paid tools, sign in to Apify once. The package's `mcp.json` has no field for OAuth, so first add this entry to `~/.hermes/config.yaml` (put it under your existing `mcp_servers:` line if you have one):
 
-```bash
-hermes mcp add gov-bids-apify --auth oauth --url "https://mcp.apify.com/?tools=talcoe/us-government-bids-rfps,talcoe/government-bids-search-api"
+```yaml
+mcp_servers:
+  gov-bids-apify:
+    url: "https://mcp.apify.com/?tools=talcoe/us-government-bids-rfps,talcoe/government-bids-search-api"
+    auth: oauth
+    trust: untrusted
 ```
 
-The plugin marks both servers as untrusted, so Hermes asks before each tool call. Answer Always on the free search tools once if you do not want to be asked again; each paid call still asks and shows what it costs. The paid server also has a budget of USD 5 per chat, and a paid call that would pass it asks again. Your own `gov-bids-apify` entry keeps these settings unless you change them. Scheduled jobs cannot answer these prompts, so a cron job's calls are refused until you set `trust: full` for that server yourself.
+Then run this in a terminal, because Hermes opens Apify's sign in page in your browser. Start a new session (or run `/reload-mcp`) when it finishes.
+
+```bash
+hermes mcp login gov-bids-apify
+```
+
+Keep `trust: untrusted` in that entry. On Hermes 0.23 a `config.yaml` entry replaces the package's settings for that server, so an entry without it would run the paid tools with no approval prompt. From Hermes 1.0.0 an entry that leaves `trust` out keeps the package's untrusted setting.
+
+The plugin marks both servers as untrusted, so Hermes asks before each tool call. Answer Always on the free search tools once if you do not want to be asked again; each paid call still asks and shows what it costs. The paid server also has a budget of USD 5 per chat, and a paid call that would pass it asks again. Scheduled jobs cannot answer these prompts, so a cron job's calls are refused until you change `trust` to `full` in that server's `config.yaml` entry yourself. For the free server that means adding a `gov-bids` entry with `url: "https://talcoe.com/api/mcp"` and `trust: full`, because an entry that sets only `trust` has no URL and cannot connect.
 
 ### Claude Code
 

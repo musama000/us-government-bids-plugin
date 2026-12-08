@@ -113,7 +113,7 @@ The free server needs nothing. The paid server signs in to Apify in the browser;
 | App | How to sign in to `gov-bids-apify` |
 |---|---|
 | Claude Code | Run `/mcp`, pick `gov-bids-apify`, choose Authenticate. |
-| Hermes Agent | In a terminal: `hermes mcp add gov-bids-apify --auth oauth --url "https://mcp.apify.com/?tools=talcoe/us-government-bids-rfps,talcoe/government-bids-search-api"`, then allow access in the browser. |
+| Hermes Agent | Add a `gov-bids-apify` entry under `mcp_servers` in `~/.hermes/config.yaml` with `url: "https://mcp.apify.com/?tools=talcoe/us-government-bids-rfps,talcoe/government-bids-search-api"`, `auth: oauth` and `trust: untrusted` (the README has the snippet). Then run `hermes mcp login gov-bids-apify` in a terminal and allow access in the browser. |
 | OpenAI Codex | `codex mcp login gov-bids-apify` |
 | Gemini CLI | `/mcp auth gov-bids-apify` |
 | Any other MCP client | Add the URL above as a remote (streamable HTTP) server with OAuth. |
