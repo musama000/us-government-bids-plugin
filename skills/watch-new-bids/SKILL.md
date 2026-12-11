@@ -25,9 +25,9 @@ Call the Actor with exactly the same input: same `monitorName`, same keywords, s
 Offer the choice that fits the user's setup, and say what each one needs.
 
 - **Apify's own schedule (needs no agent).** In Apify Console, the user opens the Actor, saves the input as a task, and adds a schedule under Schedules, such as every weekday at 7 AM. Apify runs it and keeps each day's new bids in a dataset; Apify integrations can send the results to email, Slack or a spreadsheet. You cannot create the task or schedule from this server, so give the user these steps and the exact input as JSON to paste.
-- **The agent's scheduler.** If the app runs scheduled jobs (for example Hermes cron jobs), a job can call the Actor with the saved input and send the user the new bids. Unattended jobs cannot ask before a paid call. In Hermes this plugin marks both servers untrusted, so a cron job's calls are refused until the user allows them in their own `config.yaml`. In the `mcp_servers.gov-bids-apify` entry they added to sign in to Apify, the user changes the `trust` value from `untrusted` to `full`. If the job also uses the free search, they add a `mcp_servers.gov-bids` entry with `url` set to `https://talcoe.com/api/mcp` and `trust` set to `full`. An entry that sets only `trust` has no URL and cannot connect. The plugin's per chat budget (USD 5) still applies to each cron run, and the job keeps a low `maxResults`.
+- **Use the agent's scheduler.** If the app runs scheduled jobs (for example Hermes cron jobs), a job can call the Actor with the saved input and send the user the new bids. A job that runs with nobody watching cannot answer the app's approval prompt before a paid call, so the app refuses those calls unless the user has allowed them in the app's own settings. Apify's schedule needs none of that, so offer it first. Any scheduled run keeps a low `maxResults`.
 
-Never change trust settings, approvals or schedules yourself. Give the user the steps.
+Never change approval settings or schedules yourself, and never ask the user to turn approvals off.
 
 ## Stop or reset
 

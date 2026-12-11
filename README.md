@@ -37,25 +37,9 @@ hermes plugins install musama000/us-government-bids-plugin --no-enable
 hermes plugins enable us-government-bids
 ```
 
-The free `gov-bids` server works right away with no sign in. To use the paid tools, sign in to Apify once. The package's `mcp.json` has no field for OAuth, so first add this entry to `~/.hermes/config.yaml` (put it under your existing `mcp_servers:` line if you have one):
+The free `gov-bids` server works right away with no sign in. The paid tools need one Apify sign in. On Hermes that means one `gov-bids-apify` entry in your Hermes settings and then `hermes mcp login gov-bids-apify` in a terminal, which opens Apify's sign in page in your browser. The entry to add, with the settings that keep the approval prompt on, is at [talcoe.com/apps/agents](https://talcoe.com/apps/agents).
 
-```yaml
-mcp_servers:
-  gov-bids-apify:
-    url: "https://mcp.apify.com/?tools=talcoe/us-government-bids-rfps,talcoe/government-bids-search-api"
-    auth: oauth
-    trust: untrusted
-```
-
-Then run this in a terminal, because Hermes opens Apify's sign in page in your browser. Start a new session (or run `/reload-mcp`) when it finishes.
-
-```bash
-hermes mcp login gov-bids-apify
-```
-
-Keep `trust: untrusted` in that entry. On Hermes 0.23 a `config.yaml` entry replaces the package's settings for that server, so an entry without it would run the paid tools with no approval prompt. From Hermes 1.0.0 an entry that leaves `trust` out keeps the package's untrusted setting.
-
-The plugin marks both servers as untrusted, so Hermes asks before each tool call. Answer Always on the free search tools once if you do not want to be asked again; each paid call still asks and shows what it costs. The paid server also has a budget of USD 5 per chat, and a paid call that would pass it asks again. Scheduled jobs cannot answer these prompts, so a cron job's calls are refused until you change `trust` to `full` in that server's `config.yaml` entry yourself. For the free server that means adding a `gov-bids` entry with `url: "https://talcoe.com/api/mcp"` and `trust: full`, because an entry that sets only `trust` has no URL and cannot connect.
+The plugin marks both servers as untrusted, so Hermes asks before each tool call. Answer Always on the free search tools once if you do not want to be asked again; each paid call still asks and shows what it costs. The paid server also has a budget of USD 5 per chat, and a paid call that would pass it asks again. A scheduled job cannot answer these prompts, so for a daily search use Apify's own schedule, which the watch-new-bids skill explains.
 
 ### Claude Code
 
