@@ -4,8 +4,6 @@ Ask your agent for open government bids and it searches SAM.gov and state, count
 
 The same repository installs in Hermes Agent, Claude Code, OpenAI Codex and Gemini CLI.
 
-![US Government Bids](assets/banner.png)
-
 ## What you can ask
 
 - "Find open roofing bids in Texas due before the end of the month."
