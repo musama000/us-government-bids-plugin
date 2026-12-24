@@ -4,6 +4,8 @@ Ask your agent for open government bids and it searches SAM.gov and state, count
 
 The same repository installs in Hermes Agent, Claude Code, OpenAI Codex and Gemini CLI.
 
+![US Government Bids](assets/banner.png)
+
 ## What you can ask
 
 - "Find open roofing bids in Texas due before the end of the month."
@@ -19,10 +21,10 @@ The plugin adds two MCP servers and three skills. Talcoe LLC, the author of this
 
 | Server | What it searches | Account | Cost |
 |---|---|---|---|
-| `gov-bids` (talcoe.com/api/mcp) | The open bids Talcoe collects each morning from SAM.gov, state purchasing portals and city and county websites. On December 3, 2026 it held 7,918 open bids in 46 trades and 4,878 SAM.gov notices. Up to 50 results per search. | None | Free |
+| `gov-bids` (talcoe.com/api/mcp) | The open bids Talcoe collects each morning from SAM.gov, BidNet Direct, state purchasing portals, local agency bid portals and city and county websites. On December 24, 2026 it held 26,067 open bids, 14,642 of them sorted into 46 trades, and 8,768 SAM.gov notices. Up to 50 results per search. | None | Free |
 | `gov-bids-apify` (Apify's hosted MCP server) | **Search API**: a nightly index of more than 20,000 open bids from every source we read, with paging, buyer type, NAICS, set-aside and document filters, and the full record of any bid. **Scraper**: a live read of the portals with buyer contacts, document facts, past federal award prices and saved searches that return only new bids. | Your Apify account (a free one works) | Per bid, see [Pricing](#pricing) |
 
-The Scraper reads SAM.gov, BidNet Direct, Bonfire (398 agency portals), PlanetBids (323 agencies), OpenGov, Public Purchase, CivicPlus city and county sites, New York City, Chicago and Philadelphia, and 35 state portals. The free server covers SAM.gov, the state portals and the city and county websites. Bids from BidNet Direct, Bonfire, PlanetBids, OpenGov and Public Purchase, about half of the open bids we track, are in the paid tools only.
+The Scraper reads SAM.gov, BidNet Direct, Bonfire (398 agency portals), PlanetBids (323 agencies), OpenGov, Public Purchase, CivicPlus city and county sites, New York City, Chicago and Philadelphia, and 35 state portals. The free server covers SAM.gov, BidNet Direct, the state portals, local agency portals and the city and county websites. Each search shows up to 50 bids with the title, buyer, place, due date and link. The paid tools add later pages, the full record of a bid with its description and documents, more filters, buyer contacts, a live read of the portals and saved searches.
 
 ## Install
 
@@ -35,9 +37,25 @@ hermes plugins install musama000/us-government-bids-plugin --no-enable
 hermes plugins enable us-government-bids
 ```
 
-The free `gov-bids` server works right away with no sign in. The paid tools need one Apify sign in. On Hermes that means one `gov-bids-apify` entry in your Hermes settings and then `hermes mcp login gov-bids-apify` in a terminal, which opens Apify's sign in page in your browser. The entry to add, with the settings that keep the approval prompt on, is at [talcoe.com/apps/agents](https://talcoe.com/apps/agents).
+The free `gov-bids` server works right away with no sign in. To use the paid tools, sign in to Apify once. The package's `mcp.json` has no field for OAuth, so first add this entry to `~/.hermes/config.yaml` (put it under your existing `mcp_servers:` line if you have one):
 
-The plugin marks both servers as untrusted, so Hermes asks before each tool call. Answer Always on the free search tools once if you do not want to be asked again; each paid call still asks and shows what it costs. The paid server also has a budget of USD 5 per chat, and a paid call that would pass it asks again. A scheduled job cannot answer these prompts, so for a daily search use Apify's own schedule, which the watch-new-bids skill explains.
+```yaml
+mcp_servers:
+  gov-bids-apify:
+    url: "https://mcp.apify.com/?tools=talcoe/us-government-bids-rfps,talcoe/government-bids-search-api"
+    auth: oauth
+    trust: untrusted
+```
+
+Then run this in a terminal, because Hermes opens Apify's sign in page in your browser. Start a new session (or run `/reload-mcp`) when it finishes.
+
+```bash
+hermes mcp login gov-bids-apify
+```
+
+Keep `trust: untrusted` in that entry. On Hermes 0.23 a `config.yaml` entry replaces the package's settings for that server, so an entry without it would run the paid tools with no approval prompt. From Hermes 1.0.0 an entry that leaves `trust` out keeps the package's untrusted setting.
+
+The plugin marks both servers as untrusted, so Hermes asks before each tool call. Answer Always on the free search tools once if you do not want to be asked again; each paid call still asks and shows what it costs. The paid server also has a budget of USD 5 per chat, and a paid call that would pass it asks again. Scheduled jobs cannot answer these prompts, so a cron job's calls are refused until you change `trust` to `full` in that server's `config.yaml` entry yourself. For the free server that means adding a `gov-bids` entry with `url: "https://talcoe.com/api/mcp"` and `trust: full`, because an entry that sets only `trust` has no URL and cannot connect.
 
 ### Claude Code
 

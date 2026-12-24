@@ -1,14 +1,14 @@
 # Tools and their inputs
 
-Checked against the live servers on December 3, 2026. This file uses each tool's base name; your app may add the server name in front or use `_` in place of `-`.
+Checked against the live servers on December 3, 2026, and the free server's coverage was read again on December 24, 2026. This file uses each tool's base name; your app may add the server name in front or use `_` in place of `-`.
 
 ## Free server `gov-bids` (https://talcoe.com/api/mcp)
 
-No account and no sign in. All three tools only read. Results come from the list Talcoe builds each morning and hold only bids whose due date has not passed. It covers SAM.gov, state purchasing portals, New York City, Chicago, Philadelphia and city and county websites. It does not cover BidNet Direct, Bonfire, PlanetBids, OpenGov or Public Purchase; those are in the paid tools.
+No account and no sign in. All three tools only read. Results come from the list Talcoe builds each morning and hold only bids whose due date has not passed. It covers SAM.gov, BidNet Direct, state purchasing portals, local agency bid portals, New York City, Chicago, Philadelphia and city and county websites, and `list_bid_filters` gives the list of the day with its counts.
 
 ### `search_open_bids`
 
-Bids from every portal we read: SAM.gov, state purchasing portals, and city and county websites.
+Bids from every portal on the morning list: SAM.gov, BidNet Direct, state purchasing portals, local agency bid portals, and city and county websites.
 
 | Input | Type | Meaning |
 |---|---|---|
@@ -113,7 +113,7 @@ The free server needs nothing. The paid server signs in to Apify in the browser;
 | App | How to sign in to `gov-bids-apify` |
 |---|---|
 | Claude Code | Run `/mcp`, pick `gov-bids-apify`, choose Authenticate. |
-| Hermes Agent | Follow the Hermes steps in the plugin README. They end with `hermes mcp login gov-bids-apify` in a terminal, then allowing access in the browser. |
+| Hermes Agent | Add a `gov-bids-apify` entry under `mcp_servers` in `~/.hermes/config.yaml` with `url: "https://mcp.apify.com/?tools=talcoe/us-government-bids-rfps,talcoe/government-bids-search-api"`, `auth: oauth` and `trust: untrusted` (the README has the snippet). Then run `hermes mcp login gov-bids-apify` in a terminal and allow access in the browser. |
 | OpenAI Codex | `codex mcp login gov-bids-apify` |
 | Gemini CLI | `/mcp auth gov-bids-apify` |
 | Any other MCP client | Add the URL above as a remote (streamable HTTP) server with OAuth. |

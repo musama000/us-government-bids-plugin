@@ -21,13 +21,13 @@ Read `references/tools.md` for the exact inputs and outputs before your first ca
 1. **Pin down the request.** Work out the work type (trade, keywords, NAICS code or product service code), the place (states, or federal work anywhere), the time window (posted since, due before) and how many bids the user wants. Unless the user says otherwise, return 20 open bids. Ask only when you cannot tell what kind of work the user means.
 
 2. **Search free first.** Use `gov-bids`:
-   - `search_open_bids` for bids from SAM.gov, state purchasing portals, New York City, Chicago, Philadelphia and city and county websites, by trade, state, keywords and dates.
+   - `search_open_bids` for bids from SAM.gov, BidNet Direct, state purchasing portals, local agency bid portals, New York City, Chicago, Philadelphia and city and county websites, by trade, state, keywords and dates.
    - `search_federal_notices` for SAM.gov notices by NAICS, product service code, set-aside, notice type, agency or place of performance.
    - `list_bid_filters` when you need the trade codes, set-aside codes or portal list, or the date of the latest refresh.
    A trade is the best filter for building and service work ("roofing", "janitorial", "hvac"). Every keyword must appear in a bid for it to match, so use one or two words. Each search returns up to 50 bids plus the total count.
 
 3. **Use `gov-bids-apify` only when the free search cannot answer.** Before the first paid call, tell the user why in one short sentence. Then pick the tool.
-   - The **Government Bids, RFP & Contracts Search API** (tool ending `government-bids-search-api`) answers at once with one HTTP request. Use it when the user wants more than 50 bids or a next page, wants local agency bids from BidNet Direct, Bonfire, PlanetBids, OpenGov or Public Purchase (about half of all open bids, and none of them are in the free search), needs a filter the free search lacks (buyer type such as school or county, a named source portal, NAICS across state and local bids, bids due within N days, bids with document facts), or wants the full record of one bid by id (description, documents, NAICS, set-aside, document facts).
+   - The **Government Bids, RFP & Contracts Search API** (tool ending `government-bids-search-api`) answers at once with one HTTP request. Use it when the user wants more than 50 bids or a next page, wants to match words in the bid description (`search_open_bids` reads only titles and buyer names), needs a filter the free search lacks (buyer type such as school or county, a named source portal, NAICS across state and local bids, bids due within N days, bids with document facts), or wants the full record of one bid by id (description, documents, NAICS, set-aside, document facts).
    - The **Government Bids, RFP & Contracts Scraper** (tool ending `us-government-bids-rfps`) starts an Actor run that takes 20 seconds to several minutes. Use it when the user wants a fresh read of the portals right now, buyer contact details, a brief with past federal award prices (`includeBrief`), an export of thousands of bids, or a saved search that returns only new bids (see the `watch-new-bids` skill).
    If the user has not connected `gov-bids-apify`, say what the paid search would add and how to connect it (`references/tools.md`, section Connecting), then answer with what the free search found.
 
@@ -53,7 +53,7 @@ Under the table, add one line that says how fresh the data is. The free search a
 
 ## When something goes wrong
 
-- A free search finds nothing: use fewer keywords, remove a filter, or try a trade in place of keywords. `list_bid_filters` shows what is open today. If it still finds little, tell the user that the Search API also covers BidNet Direct, Bonfire, PlanetBids, OpenGov and Public Purchase, and offer it with its cost.
+- A free search finds nothing: use fewer keywords, remove a filter, or try a trade in place of keywords. `list_bid_filters` shows what is open today. If it still finds little, tell the user that the Search API also matches words in the bid descriptions, and offer it with its cost.
 - A state search leaves out federal notices with no place of performance: the answer says how many; ask `search_federal_notices` again with `include_no_place: true` if the user wants them.
 - `gov-bids-apify` returns an authorization error or its tools are missing: the user has not signed in to Apify for that server yet. Point them to the Connecting section in `references/tools.md`.
 - The Search API answers HTTP 400: its error says what to send instead. Fix the query and retry once.
