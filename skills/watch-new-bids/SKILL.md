@@ -1,6 +1,6 @@
 ---
 name: watch-new-bids
-description: Set up and run a saved government bid search on Talcoe's Apify Actor that returns only bids it has not shown before, for a daily or weekly digest of new RFPs and contract opportunities. Talcoe's free bid search (talcoe.com) previews the search before the first paid run. Use when the user asks to "watch for new bids", "alert me to new RFPs", "check every morning", "daily bid digest", "only new bids", "monitor SAM.gov", "track new solicitations", or wants a schedule for a bid search.
+description: Create and run a saved government bid search on Talcoe's Apify Actor that returns only bids it has not shown before, for a daily or weekly digest of new RFPs and contract opportunities. Talcoe's free bid search previews the search before the first paid run. Use when the user asks to "watch for new bids", "alert me to new RFPs", "check every morning", "daily bid digest", "only new bids", "monitor SAM.gov", "track new solicitations", or wants a schedule for a bid search.
 ---
 
 # Watch for new bids
@@ -9,7 +9,7 @@ Talcoe LLC, the author of this plugin, runs the `gov-bids` server and publishes 
 
 A saved search is a run of the **Government Bids, RFP & Contracts Scraper** on the `gov-bids-apify` server with `onlyNew: true` and its own `monitorName`. The Actor keeps the ids of the bids each saved search has returned in a key-value store in the user's own Apify account for 180 days. Later runs return, and charge for, only bids that search has not returned before. Read the `find-government-bids` skill's `references/tools.md` and `references/pricing.md` first.
 
-## Set it up
+## Create the saved search
 
 1. **Agree the search.** Settle the work type (keywords), the states, the sources if the user wants only some portals, and how far back the first run looks (`postedWithinDays`, between a week and a month). Run the same search once on the free `gov-bids` server first so the user sees what kind of bids it finds, at no cost.
 2. **Name it.** `monitorName` is short, lowercase, with hyphens, and says what the search is: `roofing-texas`, `janitorial-ny-nj`, `it-services-federal`. Each saved search needs its own name; two searches that share a name share one memory and hide each other's bids.
@@ -18,18 +18,18 @@ A saved search is a run of the **Government Bids, RFP & Contracts Scraper** on t
 
 ## Run it again
 
-Call the Actor with exactly the same input: same `monitorName`, same keywords, states and sources. Report the new bids, or say plainly that there are none since the last run. `SUMMARY.alreadySent` counts bids that were skipped because they were returned before; they were not charged.
+Call the Actor with exactly the same input: same `monitorName`, same keywords, states and sources. Report the new bids, or say plainly that there are none since the last run. `alreadySent` in the `SUMMARY` record counts bids that were skipped because they were returned before; they were not charged.
 
 ## Put it on a schedule
 
-Offer the choice that fits the user's setup, and say what each one needs.
+Offer the choice that fits how the user works, and say what each one needs.
 
-- **Apify's own schedule (needs no agent).** In Apify Console, the user opens the Actor, saves the input as a task, and adds a schedule under Schedules, such as every weekday at 7 AM. Apify runs it and keeps each day's new bids in a dataset; Apify integrations can send the results to email, Slack or a spreadsheet. You cannot create the task or schedule from this server, so give the user these steps and the exact input as JSON to paste.
-- **Use the agent's scheduler.** If the app runs scheduled jobs (for example Hermes cron jobs), a job can call the Actor with the saved input and send the user the new bids. A job that runs with nobody watching cannot answer the app's approval prompt before a paid call, so the app refuses those calls unless the user has allowed them in the app's own settings. Apify's schedule needs none of that, so offer it first. Any scheduled run keeps a low `maxResults`.
+- **Apify's own schedule (needs no chat).** In Apify Console, the user opens the Actor, saves the input as a task, and adds a schedule under Schedules, such as every weekday at 7 AM. Apify runs it and keeps each day's new bids in a dataset; Apify integrations can send the results to email, Slack or a spreadsheet. You cannot create the task or schedule from this server, so give the user these steps and the exact input as JSON to paste.
+- **A scheduled task in Claude.** If the user's Claude app runs scheduled tasks, a task can call the Actor with the saved input and report the new bids. A task that runs with nobody watching may not be able to answer an approval prompt before a paid call. Apify's schedule has no such limit, so offer it first. Any scheduled run keeps a low `maxResults`.
 
-Never change approval settings or schedules yourself, and never ask the user to turn approvals off.
+Never change the user's approval choices or schedules yourself, and never ask the user to turn approvals off.
 
 ## Stop or reset
 
-- To stop, the user deletes the schedule or task in Apify Console, or removes the agent job.
+- To stop, the user deletes the schedule or task in Apify Console, or removes the scheduled task in Claude.
 - To start over and see every matching bid again, use a new `monitorName`. The old memory store stays in the user's Apify account until they delete it (its name starts with `gov-bids-monitor-`).

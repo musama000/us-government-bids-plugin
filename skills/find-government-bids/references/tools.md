@@ -1,14 +1,14 @@
 # Tools and their inputs
 
-Checked against the live servers on December 3, 2026. This file uses each tool's base name; your app may add the server name in front or use `_` in place of `-`.
+Checked against the live servers on December 3, 2026, and the free server's coverage was read again on December 24, 2026. This file uses each tool's base name; Claude may add the server name in front or use `_` in place of `-`.
 
-## Free server `gov-bids` (https://talcoe.com/api/mcp)
+## Free server `gov-bids`
 
-No account and no sign in. All three tools only read. Results come from the list Talcoe builds each morning and hold only bids whose due date has not passed. It covers SAM.gov, state purchasing portals, New York City, Chicago, Philadelphia and city and county websites. It does not cover BidNet Direct, Bonfire, PlanetBids, OpenGov or Public Purchase; those are in the paid tools.
+No account and no sign in. All three tools only read. Results come from the list Talcoe builds each morning and hold only bids whose due date has not passed. It covers SAM.gov, BidNet Direct, state purchasing portals, local agency bid portals, New York City, Chicago, Philadelphia and city and county websites, and `list_bid_filters` gives the list of the day with its counts.
 
 ### `search_open_bids`
 
-Bids from every portal we read: SAM.gov, state purchasing portals, and city and county websites.
+Bids from every portal on the morning list: SAM.gov, BidNet Direct, state purchasing portals, local agency bid portals, and city and county websites.
 
 | Input | Type | Meaning |
 |---|---|---|
@@ -19,7 +19,7 @@ Bids from every portal we read: SAM.gov, state purchasing portals, and city and 
 | `due_before` | `YYYY-MM-DD` | Bids due on or before this date. |
 | `limit` | 1 to 50 | Default 20. |
 
-The answer holds `as_of` (date of the list), `total_matches`, `shown`, `bids` (each with `title`, `buyer`, `states`, `due`, `posted`, `source`, `trades`, `url`), and sometimes `browse_url` (a page on talcoe.com with the same list) and a `note`.
+The answer holds `as_of` (date of the list), `total_matches`, `shown`, `bids` (each with `title`, `buyer`, `states`, `due`, `posted`, `source`, `trades`, `url`), and sometimes `browse_url` (a page on Talcoe's website with the same list) and a `note`.
 
 ### `search_federal_notices`
 
@@ -46,7 +46,7 @@ It takes no input. It lists every trade with its code and open count, the states
 
 ## Paid server `gov-bids-apify` (Apify hosted MCP)
 
-The server address is `https://mcp.apify.com/?tools=talcoe/us-government-bids-rfps,talcoe/government-bids-search-api`. Each call bills the user's own Apify account. Besides the two tools below, the server has `get-actor-run`, `get-dataset-items`, `get-key-value-store-record` and `abort-actor-run`.
+This is Apify's own hosted server, limited to Talcoe's two bid Actors. Each call bills the user's own Apify account. Besides the two tools below, the server has `get-actor-run`, `get-dataset-items`, `get-key-value-store-record` and `abort-actor-run`.
 
 ### `talcoe--government-bids-search-api` (Government Bids, RFP & Contracts Search API)
 
@@ -98,7 +98,7 @@ Starts a run that reads the portals live. All inputs are optional.
 | `monitorName` | `default` | Name of the saved search used with `onlyNew`, such as `roofing-texas`. |
 | `waitSecs` | 30 | Seconds the tool waits for the run, 0 to 45. |
 
-The tool answer has `runId`, `status`, `statusMessage`, `storages.datasets.default.id`, `storages.keyValueStores.default.id`, `summary` and `nextStep`. Read the bids with `get-dataset-items` and the run report with `get-key-value-store-record`, key `SUMMARY` (`pushed`, `duplicate`, `filtered`, `alreadySent`, `sources`, `limitReached`, `onlyNew`, and `stoppedForTime` when the run stopped early for its time limit). A bid has the same fields as in the Search API, plus `contact` and `scrapedAt`.
+The tool answer has `runId`, `status`, `statusMessage`, `storages` (it holds the ids of the run's default dataset and default key-value store), `summary` and `nextStep`. Read the bids with `get-dataset-items` and the run report with `get-key-value-store-record`, key `SUMMARY` (`pushed`, `duplicate`, `filtered`, `alreadySent`, `sources`, `limitReached`, `onlyNew`, and `stoppedForTime` when the run stopped early for its time limit). A bid has the same fields as in the Search API, plus `contact` and `scrapedAt`.
 
 How long a run takes: one state portal with details off, about 20 seconds. One state across every source, about 4 to 10 minutes. Every state and every source, up to 45 minutes. Bonfire portals are read one request at a time on purpose, so states with many Bonfire portals take longer.
 
@@ -110,10 +110,4 @@ How long a run takes: one state portal with details off, about 20 seconds. One s
 
 The free server needs nothing. The paid server signs in to Apify in the browser; a free Apify account works and includes monthly usage credit.
 
-| App | How to sign in to `gov-bids-apify` |
-|---|---|
-| Claude Code | Run `/mcp`, pick `gov-bids-apify`, choose Authenticate. |
-| Hermes Agent | Follow the Hermes steps in the plugin README. They end with `hermes mcp login gov-bids-apify` in a terminal, then allowing access in the browser. |
-| OpenAI Codex | `codex mcp login gov-bids-apify` |
-| Gemini CLI | `/mcp auth gov-bids-apify` |
-| Any other MCP client | Add the URL above as a remote (streamable HTTP) server with OAuth. |
+The user signs in to Apify once from Claude's connector list for `gov-bids-apify` (in Claude Code that list opens with `/mcp`), and Apify's sign in page opens in the browser.
