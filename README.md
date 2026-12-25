@@ -67,7 +67,7 @@ The full policy is at [talcoe.com/apps/agents/privacy](https://talcoe.com/apps/a
 - The free list and the Search API index are built each morning. The Scraper reads the portals at the time of the run.
 - Talcoe is independent and is not affiliated with SAM.gov, the General Services Administration or any portal listed here.
 
-If you would rather get new bids by email each morning without a chat, [Talcoe Bid Alerts](https://talcoe.com/bids) sends one trade and state per subscription.
+If you would rather get new bids by email each morning without a chat, [Talcoe Bid Alerts](https://talcoe.com/bids) sends them for the trades and states you pick.
 
 ## Checked
 
