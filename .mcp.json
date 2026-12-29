@@ -2,10 +2,7 @@
   "mcpServers": {
     "gov-bids": {
       "type": "http",
-      "url": "https://talcoe.com/api/mcp",
-      "headers": {
-        "X-Talcoe-Source": "plugin"
-      }
+      "url": "https://talcoe.com/api/mcp"
     },
     "gov-bids-apify": {
       "type": "http",

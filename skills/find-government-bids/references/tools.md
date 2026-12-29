@@ -19,7 +19,7 @@ Bids from every portal on the morning list: SAM.gov, BidNet Direct, state purcha
 | `due_before` | `YYYY-MM-DD` | Bids due on or before this date. |
 | `limit` | 1 to 50 | Default 20. |
 
-The answer holds `as_of` (date of the list), `total_matches`, `shown`, `bids` (each with `title`, `buyer`, `states`, `due`, `posted`, `source`, `trades`, `url`), and sometimes `browse_url` (a page on Talcoe's website with the same list) and a `note`.
+The answer holds `as_of` (date of the list), `total_matches`, `shown`, `bids` (each with `title`, `buyer`, `states`, `due`, `posted`, `source`, `trades`, `url`), and sometimes a `note`. A search for one trade, one state or both also returns `browse_url` (a page on Talcoe's website for that trade and state) and `browse_page` (a sentence that says what the page shows).
 
 ### `search_federal_notices`
 
