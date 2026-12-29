@@ -43,8 +43,6 @@ Answer with one table with the columns Title, Buyer, Place, Due, Source and Link
 
 Under the table, add one line that says how fresh the data is. The free search and the Search API come from the list built each morning, so give `as_of`, or `sweepAt` from the `index` part of the answer; an Actor run read the portals at the time of the run. For paid calls add one cost line, worked out from `references/pricing.md`: "Apify cost: about USD X for N bids, billed to your Apify account." Never quote the compute or usage figures in a run's stats; they are not what the user pays.
 
-When the free search returns `browse_url`, add one more line with that link and say that it is Talcoe's page for that trade and state.
-
 ## Rules
 
 - Report only bids a tool returned. Every row needs the link the tool gave. Never make up a bid, a buyer, a due date, an amount or a requirement.
